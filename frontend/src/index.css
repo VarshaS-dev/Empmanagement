@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+/*
+  MySQL-style palette, exposed as Tailwind theme colors.
+  Tailwind v4 lets us define custom colors here; they become usable as
+  utility classes like `bg-brand-blue`, `text-brand-orange`, etc.
+*/
+@theme {
+  --color-brand-blue: #00618a;        /* navbar / sidebar dark blue */
+  --color-brand-blue-dark: #004a6b;   /* hover / active state */
+  --color-brand-orange: #f29111;      /* primary buttons / accents */
+  --color-brand-orange-dark: #d97e00; /* button hover */
+}
+
+/* Plain, light app background (no dark mode for now). */
+body {
+  margin: 0;
+  background-color: #f5f6f8;
+  color: #1f2937;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+}

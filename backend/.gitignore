@@ -1,0 +1,12 @@
+# Python virtual environment
+venv/
+__pycache__/
+*.py[cod]
+
+# Environment secrets (NEVER commit real credentials)
+.env
+
+# IDE / OS noise
+.vscode/
+.idea/
+.DS_Store

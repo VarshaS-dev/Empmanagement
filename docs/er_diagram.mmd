@@ -1,0 +1,67 @@
+erDiagram
+    USERS {
+        int id PK "INT, NOT NULL, AUTO_INCREMENT"
+        varchar email UK "VARCHAR(255), NOT NULL, UNIQUE"
+        varchar hashed_password "VARCHAR(255), NOT NULL, bcrypt hash"
+        varchar role "VARCHAR(50), NOT NULL, DEFAULT 'employee'"
+        tinyint is_active "TINYINT(1), NOT NULL, DEFAULT 1"
+        timestamp created_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    DEPARTMENTS {
+        int id PK "INT, NOT NULL, AUTO_INCREMENT"
+        varchar name UK "VARCHAR(100), NOT NULL, UNIQUE"
+        varchar description "VARCHAR(255), NULL"
+        varchar lead_name "VARCHAR(100), NULL"
+        varchar location "VARCHAR(100), NULL"
+        tinyint is_active "TINYINT(1), NOT NULL, DEFAULT 1"
+        timestamp created_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    EMPLOYEES {
+        int id PK "INT, NOT NULL, AUTO_INCREMENT"
+        varchar name "VARCHAR(100), NOT NULL, indexed"
+        varchar email UK "VARCHAR(255), NOT NULL, UNIQUE"
+        decimal salary "DECIMAL(10,2), NOT NULL"
+        date joining_date "DATE, NOT NULL"
+        int department_id FK "INT, NOT NULL, FK -> departments.id"
+        timestamp created_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    PROJECTS {
+        int id PK "INT, NOT NULL, AUTO_INCREMENT"
+        varchar name "VARCHAR(150), NOT NULL, indexed (not unique)"
+        varchar description "VARCHAR(255), NULL"
+        varchar status "VARCHAR(20), NOT NULL, DEFAULT 'planning', indexed"
+        date start_date "DATE, NULL"
+        date end_date "DATE, NULL"
+        timestamp created_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    EMPLOYEE_PROJECTS {
+        int employee_id PK,FK "INT, NOT NULL, composite PK part + FK -> employees.id"
+        int project_id PK,FK "INT, NOT NULL, composite PK part + FK -> projects.id"
+        varchar role "VARCHAR(50), NOT NULL, DEFAULT 'Member'"
+        timestamp assigned_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+    }
+
+    TASKS {
+        int id PK "INT, NOT NULL, AUTO_INCREMENT"
+        int project_id FK "INT, NOT NULL, FK -> projects.id"
+        int assigned_employee_id FK "INT, NULL, FK -> employees.id (optional)"
+        varchar title "VARCHAR(200), NOT NULL"
+        varchar description "VARCHAR(1000), NULL"
+        varchar priority "VARCHAR(10), NOT NULL, DEFAULT 'medium'"
+        varchar status "VARCHAR(20), NOT NULL, DEFAULT 'not_started', indexed"
+        date start_date "DATE, NULL"
+        date deadline "DATE, NULL"
+        date estimated_end_date "DATE, NULL"
+        timestamp created_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP"
+        timestamp updated_at "TIMESTAMP, NOT NULL, DEFAULT CURRENT_TIMESTAMP ON UPDATE"
+    }
+
+    DEPARTMENTS ||--o{ EMPLOYEES : "employs (RESTRICT)"
+    EMPLOYEES ||--o{ EMPLOYEE_PROJECTS : "member of"
+    PROJECTS ||--o{ EMPLOYEE_PROJECTS : "has member"
+    PROJECTS ||--o{ TASKS : "contains (CASCADE)"
+    EMPLOYEES |o--o{ TASKS : "assigned (SET NULL, optional)"

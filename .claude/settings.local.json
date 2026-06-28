@@ -1,0 +1,14 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(venv/Scripts/python.exe -c ' *)",
+      "Read(//tmp/**)",
+      "Bash(npm ls *)",
+      "Bash(mmdc --version)",
+      "Bash(timeout 180 npm install mermaid@11)",
+      "Bash(timeout 120 npm install jsdom)",
+      "Bash(timeout 120 node test.mjs)",
+      "Bash(timeout 180 npm install @dbml/core)"
+    ]
+  }
+}

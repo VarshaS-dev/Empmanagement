@@ -1,0 +1,20 @@
+# ---- Backend foundation dependencies ----
+# Web framework + server
+fastapi
+uvicorn[standard]
+
+# Database: ORM + driver
+SQLAlchemy
+PyMySQL
+cryptography          # required by PyMySQL for MySQL 8 sha256_password auth
+
+# Config / settings loaded from .env
+pydantic-settings
+
+# Authentication (Module 1 - Step 2)
+bcrypt              # password hashing (used directly; passlib is incompatible with Python 3.13+)
+email-validator     # enables pydantic's EmailStr type for validating emails
+
+# JWT login (Module 1 - Step 3)
+PyJWT               # sign/verify JSON Web Tokens (chosen over python-jose: lighter, better maintained)
+python-multipart    # lets FastAPI parse the OAuth2 login form (username/password fields)
